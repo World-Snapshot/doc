@@ -254,11 +254,187 @@ body {
     font-weight: 600;
 }
 
+/* Keep display equations centered without changing inline mathematics. */
+.markdown-body .math-display {
+    display: flex;
+    width: 100%;
+    margin: 1.25em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.markdown-body .math-display > mjx-container[display="true"] {
+    flex: 0 0 auto;
+    width: auto !important;
+    min-width: min-content;
+    margin: 0 auto !important;
+}
+
+.markdown-body mjx-container[display="true"] {
+    display: block !important;
+    width: 100%;
+    margin: 1.25em auto !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-align: center !important;
+}
+
+.markdown-body mjx-container[display="true"] > mjx-math {
+    margin-right: auto;
+    margin-left: auto;
+}
+
 /* All documentation images follow the readable content width by default. */
 .markdown-body img {
     display: block;
     max-width: 100%;
     height: auto;
+}
+
+/* Documentation figure magnifier and viewport-sized preview. */
+.image-viewer-host {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+}
+
+.markdown-body figure.image-viewer-host {
+    display: block;
+}
+
+.image-viewer-host img[data-image-viewer-ready] {
+    cursor: crosshair;
+}
+
+.image-viewer-open,
+.image-lightbox-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 5px;
+    color: #fff;
+    background: rgba(20, 24, 28, 0.82);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.image-viewer-open {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    opacity: 0;
+    transition: opacity 0.16s ease, background-color 0.16s ease;
+}
+
+.image-viewer-host:hover > .image-viewer-open,
+.image-viewer-host:focus-within > .image-viewer-open {
+    opacity: 1;
+}
+
+.image-viewer-open:hover,
+.image-viewer-open:focus-visible,
+.image-lightbox-close:hover,
+.image-lightbox-close:focus-visible {
+    background: rgba(20, 24, 28, 0.96);
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.image-magnifier-lens {
+    position: fixed;
+    z-index: 10002;
+    width: 180px;
+    height: 180px;
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    border-radius: 50%;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    box-shadow: 0 5px 24px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.image-magnifier-lens[hidden],
+.image-lightbox[hidden] {
+    display: none;
+}
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: rgba(8, 10, 12, 0.78);
+}
+
+.image-lightbox-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0b0d10;
+}
+
+.image-lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: crosshair;
+    transform-origin: center center;
+    transition: transform 80ms ease-out;
+    user-select: none;
+    touch-action: none;
+    will-change: transform;
+}
+
+.image-lightbox-image.is-zoomed { cursor: grab; }
+.image-lightbox-image.is-dragging { cursor: grabbing; transition: none; }
+
+.image-lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+}
+
+.image-lightbox-hint {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 3;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 5px;
+    background: rgba(20, 24, 28, 0.80);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.35;
+    pointer-events: none;
+    backdrop-filter: blur(5px);
+}
+
+.image-lightbox-hint i { margin-right: 7px; }
+
+html.image-lightbox-open,
+html.image-lightbox-open body {
+    overflow: hidden;
 }
 
 .markdown-body code {
